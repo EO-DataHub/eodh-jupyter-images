@@ -13,3 +13,12 @@ dependencies:
   - numcodecs>=0.12
   - dask-kubernetes>=2025.7.0
   - ipywidgets>=8.1.8
+  - r-sf>=1.0
+  - r-terra>=1.7
+  - r-units>=0.8
+  - r-s2>=1.1
+  - r-stars>=0.6
+  - r-rstac>=1.0
+  - pkg-config>=0.29
+  - udunits2>=2.2
+  - cmake>=3.28

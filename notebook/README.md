@@ -6,9 +6,20 @@ The default EO DataHub user notebook server based on [Jupyter Docker Stacks](htt
 
 - **Multi-language**: Python, R, and Julia kernels
 - **Geospatial**: GDAL, rasterio, geopandas, pyproj, shapely
+- **R geospatial**: sf, terra, units, s2, stars, rstac
 - **Data Science**: numpy, scipy, pandas, matplotlib, scikit-learn, xarray, zarr
 - **AWS Integration**: boto3, s3fs, AWS CLI
 - **EODH Platform**: pyeodh, s3contents, hybridcontents
+
+## Installing R Packages
+
+R packages you install with `install.packages()` are lost when the server restarts, as with `pip install` in Python. To keep them, create your personal R library once, then restart the R kernel:
+
+```r
+dir.create(Sys.getenv("R_LIBS_USER"), recursive = TRUE)
+```
+
+After the restart, `install.packages()` installs into that library and the packages persist, as `pip install --user` does for Python. Packages that compile code, such as `units`, build from source against the libraries in the image.
 
 ## Supported Python Versions
 
