@@ -8,7 +8,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     nano \
     unzip \
-    libgdal-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Install AWS CLI
