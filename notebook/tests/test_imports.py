@@ -107,6 +107,12 @@ class TestGeospatialPackages:
         print(f"shapely: {shapely.__version__}", end=" ")
         assert shapely.__version__
 
+    def test_shapely_geos_version(self):
+        """GEOS < 3.13 is very slow when the prepared geometry is the second argument."""
+        import shapely
+        print(f"GEOS: {shapely.geos_version_string}", end=" ")
+        assert shapely.geos_version >= (3, 13, 0)
+
 
 class TestAWSPackages:
     """Test AWS package imports."""
